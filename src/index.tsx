@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-import ProjectListScreen from "./screen/project-list/index";
+import ProjectListScreen from "./screens/project-list/index";
 import reportWebVitals from "./reportWebVitals";
 
 const root = ReactDOM.createRoot(
