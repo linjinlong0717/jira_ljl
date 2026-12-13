@@ -2,7 +2,6 @@ import React from "react";
 import logo from "./logo.svg";
 import "./App.css";
 import ProjectListScreen from "screens/project-list";
-import { TsReactTest } from "screens/project-list/try-use-array";
 import LoginScreen from "screens/login";
 
 function App() {
@@ -10,8 +9,6 @@ function App() {
     <div className="App">
       <LoginScreen />
       {/* <ProjectListScreen /> */}
-
-      {/* <TsReactTest/> */}
     </div>
   );
 }

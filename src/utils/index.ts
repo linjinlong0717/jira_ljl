@@ -38,24 +38,24 @@ export const useDebounce = <V>(value: V, delay?: number) => {
   return debouncedValue;
 };
 
-export const useArray = <T>(persons: T[]) => {
-  const [value, setValue] = useState(persons);
+// export const useArray = <T>(persons: T[]) => {
+//   const [value, setValue] = useState(persons);
 
-  return {
-    value,
-    setValue,
-    clear: () => {
-      setValue([]);
-    },
+//   return {
+//     value,
+//     setValue,
+//     clear: () => {
+//       setValue([]);
+//     },
 
-    removeIndex: (index: number) => {
-      const copy = [...value];
-      copy.splice(index, 1);
-      setValue(copy);
-    },
+//     removeIndex: (index: number) => {
+//       const copy = [...value];
+//       copy.splice(index, 1);
+//       setValue(copy);
+//     },
 
-    add: (person: T) => {
-      setValue([...value, person]);
-    },
-  };
-};
+//     add: (person: T) => {
+//       setValue([...value, person]);
+//     },
+//   };
+// };
