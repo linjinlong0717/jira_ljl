@@ -18,6 +18,7 @@ const ProjectListScreen = memo(() => {
   const debouncedParam = useDebounce(param, 200);
   const [list, setList] = useState([]);
   const [users, setUsers] = useState([]);
+
   const client = useHttp();
 
   useEffect(() => {

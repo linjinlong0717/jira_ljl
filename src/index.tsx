@@ -4,6 +4,8 @@ import App from "./App";
 import ProjectListScreen from "./screens/project-list/index";
 import reportWebVitals from "./reportWebVitals";
 import { loadDevTools } from "jira-dev-tool";
+// 务必在jira-dist-antd.less后面引入
+import "antd/dist/antd.less";
 import { AppProviders } from "context";
 
 loadDevTools(() => {
