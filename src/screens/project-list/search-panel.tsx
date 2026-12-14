@@ -1,6 +1,5 @@
-import React, { memo, useEffect, useState } from "react";
-import Input from "antd/lib/input/Input";
-import { Select } from "antd";
+import React, { memo } from "react";
+import { Select, Form, Input } from "antd";
 
 export interface User {
   id: string;
@@ -22,9 +21,10 @@ interface SearchPanelProps {
 
 const SearchPanel = memo(({ users, param, setParam }: SearchPanelProps) => {
   return (
-    <form>
-      <div>
+    <Form style={{ marginBottom: "2rem" }} layout={"inline"}>
+      <Form.Item>
         <Input
+          placeholder={"项目名"}
           type="text"
           value={param.name}
           onChange={(e) =>
@@ -34,7 +34,9 @@ const SearchPanel = memo(({ users, param, setParam }: SearchPanelProps) => {
             })
           }
         />
+      </Form.Item>
 
+      <Form.Item>
         <Select
           value={param.personId}
           onChange={(value) =>
@@ -51,8 +53,8 @@ const SearchPanel = memo(({ users, param, setParam }: SearchPanelProps) => {
             </Select.Option>
           ))}
         </Select>
-      </div>
-    </form>
+      </Form.Item>
+    </Form>
   );
 });
 
