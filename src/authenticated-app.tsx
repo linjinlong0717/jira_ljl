@@ -45,10 +45,7 @@ const Container = styled.div`
 `;
 
 // grid-area 用来给grid子元素起名字
-const Header = styled(Row)`
-  justify-content: space-between;
-`;
-
+const Header = styled(Row)``;
 const HeaderLeft = styled(Row)``;
 const HeaderRight = styled.div``;
 const Main = styled.main``;
