@@ -20,6 +20,7 @@ interface ListProps {
 const List = memo(({ list, users }: ListProps) => {
   return (
     <Table
+      rowKey={"id"}
       pagination={false}
       columns={[
         {
