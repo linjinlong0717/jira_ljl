@@ -1,6 +1,7 @@
 import React, { FormEvent, memo } from "react";
 import { useAuth } from "context/auth-context";
 import { Form, Input, Button } from "antd";
+import { LongButton } from "unauthenticated-app";
 const apiUrl = process.env.REACT_APP_API_URL;
 
 const LoginScreen = memo(() => {
@@ -24,9 +25,9 @@ const LoginScreen = memo(() => {
       >
         <Input placeholder={"密码"} type="password" id="password" />
       </Form.Item>
-      <Button htmlType={"submit"} type="primary">
+      <LongButton htmlType={"submit"} type="primary">
         登录
-      </Button>
+      </LongButton>
     </Form>
   );
 });
