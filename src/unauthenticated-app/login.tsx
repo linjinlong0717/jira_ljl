@@ -2,14 +2,23 @@ import React, { FormEvent, memo } from "react";
 import { useAuth } from "context/auth-context";
 import { Form, Input, Button } from "antd";
 import { LongButton } from "unauthenticated-app";
+import { useAsync } from "utils/use-async";
 const apiUrl = process.env.REACT_APP_API_URL;
 
-const LoginScreen = memo(() => {
+const LoginScreen = memo(({ onError }: { onError: (error: Error) => void }) => {
   const { login, user } = useAuth();
+  const { run, isLoading } = useAsync(undefined, { throwOnError: true });
 
   // HTMLFormElement extends Element
-  const handleSubmit = (values: { username: string; password: string }) => {
-    login(values);
+  const handleSubmit = async (values: {
+    username: string;
+    password: string;
+  }) => {
+    try {
+      await run(login(values));
+    } catch (e) {
+      onError(e as Error);
+    }
   };
   return (
     <Form onFinish={handleSubmit}>
@@ -25,7 +34,7 @@ const LoginScreen = memo(() => {
       >
         <Input placeholder={"密码"} type="password" id="password" />
       </Form.Item>
-      <LongButton htmlType={"submit"} type="primary">
+      <LongButton loading={isLoading} htmlType={"submit"} type="primary">
         登录
       </LongButton>
     </Form>

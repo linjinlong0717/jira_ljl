@@ -1,16 +1,14 @@
-import React, { memo, useState, useEffect } from "react";
+import React, { memo, useState } from "react";
 import SearchPanel from "./search-panel";
 import List from "./list";
-import { cleanObject, useDebounce, useMount } from "../../utils";
-import * as qs from "qs";
-import { useHttp } from "utils/http";
+import { useDebounce } from "../../utils";
 import styled from "@emotion/styled";
 import { Typography } from "antd";
+import { useProject } from "utils/project";
+import { useUsers } from "utils/user";
 
 // 使用JS的同学，大部分的错误都是在 runtime（运行时）的时候发现的
 // 我们希望，在静态代码中，就能找到其中的一些错误 -> 强类型
-
-const apiUrl = process.env.REACT_APP_API_URL;
 
 const ProjectListScreen = memo(() => {
   const [param, setParam] = useState({
@@ -18,40 +16,17 @@ const ProjectListScreen = memo(() => {
     personId: "",
   });
   const debouncedParam = useDebounce(param, 200);
-  const [list, setList] = useState([]);
-  const [users, setUsers] = useState([]);
-  const [isLoading, setIsloading] = useState(false);
-  const [error, setError] = useState<null | Error>(null);
-
-  const client = useHttp();
-
-  useEffect(() => {
-    setIsloading(true);
-    client("projects", { data: cleanObject(debouncedParam) })
-      .then(setList)
-      .catch((error) => {
-        setList([]);
-        setError(error);
-      })
-      .finally(() => {
-        setIsloading(false);
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedParam]);
-
-  // users也得请求
-  useMount(() => {
-    client("users").then(setUsers);
-  });
+  const { isLoading, error, data: list } = useProject(debouncedParam);
+  const { data: users } = useUsers();
 
   return (
     <Container>
       <h1>项目列表</h1>
-      <SearchPanel users={users} param={param} setParam={setParam} />
+      <SearchPanel users={users || []} param={param} setParam={setParam} />
       {error ? (
         <Typography.Text type={"danger"}>{error.message}</Typography.Text>
       ) : null}
-      <List loading={isLoading} users={users} dataSource={list} />
+      <List loading={isLoading} users={users || []} dataSource={list || []} />
     </Container>
   );
 });
