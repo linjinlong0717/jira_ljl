@@ -1,7 +1,7 @@
 import React, { memo, useState } from "react";
 import SearchPanel from "./search-panel";
 import List from "./list";
-import { useDebounce } from "../../utils";
+import { useDebounce, useDocumentTitle } from "../../utils";
 import styled from "@emotion/styled";
 import { Typography } from "antd";
 import { useProject } from "utils/project";
@@ -18,6 +18,8 @@ const ProjectListScreen = memo(() => {
   const debouncedParam = useDebounce(param, 200);
   const { isLoading, error, data: list } = useProject(debouncedParam);
   const { data: users } = useUsers();
+
+  useDocumentTitle("项目列表", false);
 
   return (
     <Container>

@@ -61,3 +61,23 @@ export const useDebounce = <V>(value: V, delay?: number) => {
 //     },
 //   };
 // };
+
+export const useDocumentTitle = (
+  title: string,
+  keepOnUnmount: boolean = true,
+) => {
+  const oldTitle = document.title;
+
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
+  // 销毁的时候执行
+  useEffect(() => {
+    return () => {
+      if (!keepOnUnmount) {
+        document.title = oldTitle;
+      }
+    };
+  }, []);
+};
