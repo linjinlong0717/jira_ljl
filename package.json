@@ -12,6 +12,7 @@
     "@testing-library/user-event": "^13.5.0",
     "@types/jest": "^27.5.2",
     "@types/node": "^16.18.126",
+    "@welldone-software/why-did-you-render": "^10.0.1",
     "antd": "^4.24.16",
     "craco-less": "^3.0.1",
     "dayjs": "^1.11.23",
