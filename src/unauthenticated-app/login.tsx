@@ -1,12 +1,12 @@
-import React, { FormEvent, memo } from "react";
+import React, { memo } from "react";
 import { useAuth } from "context/auth-context";
-import { Form, Input, Button } from "antd";
+import { Form, Input } from "antd";
 import { LongButton } from "unauthenticated-app";
 import { useAsync } from "utils/use-async";
 const apiUrl = process.env.REACT_APP_API_URL;
 
 const LoginScreen = memo(({ onError }: { onError: (error: Error) => void }) => {
-  const { login, user } = useAuth();
+  const { login } = useAuth();
   const { run, isLoading } = useAsync(undefined, { throwOnError: true });
 
   // HTMLFormElement extends Element
