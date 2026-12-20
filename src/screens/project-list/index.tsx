@@ -6,7 +6,6 @@ import styled from "@emotion/styled";
 import { Typography } from "antd";
 import { useProject } from "utils/project";
 import { useUsers } from "utils/user";
-import { useUrlQueryParam } from "utils/url";
 import { useProjectSearchParams } from "./utils";
 
 // 基本类型，可以放到依赖里，组件状态，可以放到依赖里；非组件状态的对象，绝不可以放到依赖里

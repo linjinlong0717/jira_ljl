@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import { Select, Form, Input } from "antd";
+import { Form, Input } from "antd";
 import { Project } from "./list";
 import { UserSelect } from "components/user-select";
 
@@ -18,7 +18,7 @@ interface SearchPanelProps {
   setParam: (param: SearchPanelProps["param"]) => void;
 }
 
-const SearchPanel = memo(({ users, param, setParam }: SearchPanelProps) => {
+const SearchPanel = memo(({ param, setParam }: SearchPanelProps) => {
   return (
     <Form style={{ marginBottom: "2rem" }} layout={"inline"}>
       <Form.Item>

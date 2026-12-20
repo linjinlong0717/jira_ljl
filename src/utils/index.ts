@@ -6,6 +6,8 @@ export const isVoid = (value: unknown) =>
   value === undefined || value === null || value === "";
 
 // 在一个函数里，改变传入的对象本身是不好的
+
+//用这个类型限制为键值对，排除函数，正则等非常规对象类型的值
 export const cleanObject = (object: { [key: string]: unknown }) => {
   // Object.assign({}, object)
   const result = { ...object };
