@@ -3,19 +3,18 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
-import { DevTools, loadServer } from "jira-dev-tool";
+import { loadDevTools } from "jira-dev-tool";
 // 务必在jira-dist-antd.less后面引入
 import "antd/dist/antd.less";
 import { AppProviders } from "context";
 
-loadServer(() => {
+loadDevTools(() => {
   const root = ReactDOM.createRoot(
     document.getElementById("root") as HTMLElement,
   );
   root.render(
     <React.StrictMode>
       <AppProviders>
-        <DevTools />
         <App />
       </AppProviders>
     </React.StrictMode>,
