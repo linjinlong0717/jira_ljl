@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import { User } from "./search-panel";
-import { Table, TableProps, Dropdown, Menu } from "antd";
+import { Table, TableProps, Dropdown } from "antd";
 import dayjs from "dayjs";
 // react-router 和 react-router-dom的关系，类似于 react 和 react-dom/react-native/react-vr...
 import { Link } from "react-router-dom";
@@ -20,7 +20,7 @@ export interface Project {
 interface ListProps extends TableProps<Project> {
   users: User[];
   refresh?: () => void;
-  setProjectModalOpen: (isOpen: boolean) => void;
+  projectButton: JSX.Element;
 }
 
 const List = memo(({ users, ...props }: ListProps) => {
@@ -87,14 +87,7 @@ const List = memo(({ users, ...props }: ListProps) => {
                   items: [
                     {
                       key: "edit",
-                      label: (
-                        <ButtonNoPadding
-                          type={"link"}
-                          onClick={() => props.setProjectModalOpen(true)}
-                        >
-                          编辑
-                        </ButtonNoPadding>
-                      ),
+                      label: props.projectButton,
                     },
                   ],
                 }}
