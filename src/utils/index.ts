@@ -89,9 +89,11 @@ export const useDocumentTitle = (
 
 export const resetRoute = () => (window.location.href = window.location.origin);
 
+/* 
+  返回组件的挂载状态，若还没挂载或者已经卸载，返回 false；反之，返回 true
+*/
 export const useMountedRef = () => {
   const mountedRef = useRef(false);
-
   useEffect(() => {
     mountedRef.current = true;
     return () => {
