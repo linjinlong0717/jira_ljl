@@ -1,6 +1,3 @@
-const ContentContainer = styled.div`
-  min-width: 30rem;
-`;
 import React, { memo } from "react";
 import { Popover, Typography, List, Divider, Button } from "antd";
 import { useProjects } from "utils/project";
@@ -41,3 +38,7 @@ const ProjectPopover = memo(() => {
 });
 
 export default ProjectPopover;
+
+const ContentContainer = styled.div`
+  min-width: 30rem;
+`;
