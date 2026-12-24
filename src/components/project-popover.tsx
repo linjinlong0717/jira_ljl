@@ -1,10 +1,16 @@
+const ContentContainer = styled.div`
+  min-width: 30rem;
+`;
 import React, { memo } from "react";
 import { Popover, Typography, List, Divider, Button } from "antd";
 import { useProjects } from "utils/project";
 import styled from "@emotion/styled";
 import { ButtonNoPadding } from "./lib";
+import { useDispatch } from "react-redux";
+import { projectListActions } from "screens/project-list/project-list.slice";
 
-const ProjectPopover = memo((props: { projectButton: JSX.Element }) => {
+const ProjectPopover = memo(() => {
+  const dispatch = useDispatch();
   const { data: projects, isLoading } = useProjects();
   const pinnedProjects = projects?.filter((project) => project.pin);
 
@@ -19,7 +25,12 @@ const ProjectPopover = memo((props: { projectButton: JSX.Element }) => {
         ))}
       </List>
       <Divider />
-      {props.projectButton}
+      <ButtonNoPadding
+        onClick={() => dispatch(projectListActions.openProjectModal())}
+        type={"link"}
+      >
+        创建项目
+      </ButtonNoPadding>
     </ContentContainer>
   );
   return (
@@ -30,7 +41,3 @@ const ProjectPopover = memo((props: { projectButton: JSX.Element }) => {
 });
 
 export default ProjectPopover;
-
-const ContentContainer = styled.div`
-  min-width: 30rem;
-`;
