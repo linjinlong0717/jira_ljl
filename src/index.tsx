@@ -1,25 +1,28 @@
-import "./wdyr"; //要在第一句引入
+import "./wdyr";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
-import { loadDevTools } from "jira-dev-tool";
-// 务必在jira-dist-antd.less后面引入
+import { DevTools, loadServer } from "jira-dev-tool";
+// 务必在 jira-dev-tool 后面引入
 import "antd/dist/antd.less";
 import { AppProviders } from "context";
 
-loadDevTools(() => {
+loadServer(() => {
   const root = ReactDOM.createRoot(
     document.getElementById("root") as HTMLElement,
   );
   root.render(
     <React.StrictMode>
       <AppProviders>
+        <DevTools />
         <App />
       </AppProviders>
     </React.StrictMode>,
   );
 });
+
+reportWebVitals();
 
 // If you want to start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))
