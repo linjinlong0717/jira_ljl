@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import { User } from "./search-panel";
 import { Table, TableProps, Dropdown } from "antd";
 import dayjs from "dayjs";

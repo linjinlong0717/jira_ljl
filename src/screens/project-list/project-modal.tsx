@@ -1,5 +1,5 @@
 import { Button, Drawer } from "antd";
-import React, { memo } from "react";
+import { memo } from "react";
 import { useProjectModal } from "./utils";
 
 const ProjectModal = memo(() => {

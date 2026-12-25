@@ -1,4 +1,4 @@
-import React, { memo, useState } from "react";
+import { memo, useState } from "react";
 import RegisterScreen from "./register";
 import LoginScreen from "./login";
 import styled from "@emotion/styled";

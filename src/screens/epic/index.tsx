@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 
 const EpicScreen = memo(() => {
   return <h1>Epic</h1>;

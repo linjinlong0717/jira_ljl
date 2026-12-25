@@ -1,4 +1,4 @@
-import React, { memo, useState } from "react";
+import { memo } from "react";
 import ProjectListScreen from "screens/project-list";
 import { useAuth } from "context/auth-context";
 import styled from "@emotion/styled";

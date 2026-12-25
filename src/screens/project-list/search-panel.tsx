@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import { Form, Input } from "antd";
 import { Project } from "./list";
 import { UserSelect } from "components/user-select";

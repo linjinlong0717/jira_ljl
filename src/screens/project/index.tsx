@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import { Routes, Route, Navigate } from "react-router";
 import KanbanScreen from "screens/Kanban";
