@@ -1,0 +1,2 @@
+# Normalize all text files to LF so Windows/macOS/Linux collaborators stay consistent.
+* text=auto eol=lf
