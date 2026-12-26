@@ -25,7 +25,9 @@ interface ListProps extends TableProps<Project> {
 const List = memo(({ users, ...props }: ListProps) => {
   const { open } = useProjectModal();
   const { mutate } = useEditProject();
+  const { startEdit } = useProjectModal();
   const pinProject = (id: number) => (pin: boolean) => mutate({ id, pin });
+  const editingProject = (id: number) => () => startEdit(id);
   return (
     <Table
       rowKey={"id"}
@@ -87,8 +89,19 @@ const List = memo(({ users, ...props }: ListProps) => {
                     {
                       key: "edit",
                       label: (
-                        <ButtonNoPadding onClick={open} type={"link"}>
+                        <ButtonNoPadding
+                          onClick={editingProject(project.id)}
+                          type={"link"}
+                        >
                           编辑
+                        </ButtonNoPadding>
+                      ),
+                    },
+                    {
+                      key: "delete",
+                      label: (
+                        <ButtonNoPadding onClick={open} type={"link"}>
+                          删除
                         </ButtonNoPadding>
                       ),
                     },
