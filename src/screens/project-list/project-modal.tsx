@@ -10,9 +10,12 @@ import styled from "@emotion/styled";
 const ProjectModal = memo(() => {
   const { projectModalOpen, close, editingProject, isLoading } =
     useProjectModal();
-  const useMutateProject = editingProject ? useEditProject : useAddProject;
+  const addMutation = useAddProject();
+  const editMutation = useEditProject();
 
-  const { mutateAsync, error, isLoading: mutateloading } = useMutateProject();
+  const mutation = editingProject ? editMutation : addMutation;
+
+  const { mutateAsync, error, isLoading: mutateloading } = mutation;
   const [form] = useForm();
   const onFinish = (values: any) => {
     mutateAsync({ ...editingProject, ...values }).then(() => {
