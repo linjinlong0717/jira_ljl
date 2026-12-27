@@ -1,13 +1,13 @@
 import { memo } from "react";
 import { User } from "./search-panel";
-import { Table, TableProps, Dropdown } from "antd";
+import { Table, TableProps, Dropdown, Modal } from "antd";
 import dayjs from "dayjs";
 // react-router 和 react-router-dom的关系，类似于 react 和 react-dom/react-native/react-vr...
 import { Link } from "react-router-dom";
 import Pin from "components/pin";
-import { useEditProject } from "utils/project";
+import { useEditProject, useDeleteProject } from "utils/project";
 import { ButtonNoPadding } from "components/lib";
-import { useProjectModal } from "./utils";
+import { useProjectModal, useProjectsQueryKey } from "./utils";
 
 export interface Project {
   id: number;
@@ -23,10 +23,8 @@ interface ListProps extends TableProps<Project> {
 }
 
 const List = memo(({ users, ...props }: ListProps) => {
-  const { mutate } = useEditProject();
-  const { startEdit } = useProjectModal();
+  const { mutate } = useEditProject(useProjectsQueryKey());
   const pinProject = (id: number) => (pin: boolean) => mutate({ id, pin });
-  const editingProject = (id: number) => () => startEdit(id);
   return (
     <Table
       rowKey={"id"}
@@ -81,33 +79,7 @@ const List = memo(({ users, ...props }: ListProps) => {
         },
         {
           render(value, project) {
-            return (
-              <Dropdown
-                menu={{
-                  items: [
-                    {
-                      key: "edit",
-                      label: (
-                        <ButtonNoPadding
-                          onClick={editingProject(project.id)}
-                          type={"link"}
-                        >
-                          编辑
-                        </ButtonNoPadding>
-                      ),
-                    },
-                    {
-                      key: "delete",
-                      label: (
-                        <ButtonNoPadding type={"link"}>删除</ButtonNoPadding>
-                      ),
-                    },
-                  ],
-                }}
-              >
-                <ButtonNoPadding type="link">...</ButtonNoPadding>
-              </Dropdown>
-            );
+            return <More project={project} />;
           },
         },
       ]}
@@ -117,3 +89,51 @@ const List = memo(({ users, ...props }: ListProps) => {
 });
 
 export default List;
+
+export const More = ({ project }: { project: Project }) => {
+  const { startEdit } = useProjectModal();
+  const editingProject = (id: number) => () => startEdit(id);
+  const { mutate: deleteProject } = useDeleteProject(useProjectsQueryKey());
+  const confirmDeleteProject = (id: number) => {
+    Modal.confirm({
+      title: "确定删除这个项目吗?",
+      content: "点击确定删除",
+      okText: "确定",
+      onOk() {
+        deleteProject({ id });
+      },
+    });
+  };
+  return (
+    <Dropdown
+      menu={{
+        items: [
+          {
+            key: "edit",
+            label: (
+              <ButtonNoPadding
+                onClick={editingProject(project.id)}
+                type={"link"}
+              >
+                编辑
+              </ButtonNoPadding>
+            ),
+          },
+          {
+            key: "delete",
+            label: (
+              <ButtonNoPadding
+                onClick={() => confirmDeleteProject(project.id)}
+                type={"link"}
+              >
+                删除
+              </ButtonNoPadding>
+            ),
+          },
+        ],
+      }}
+    >
+      <ButtonNoPadding type="link">...</ButtonNoPadding>
+    </Dropdown>
+  );
+};

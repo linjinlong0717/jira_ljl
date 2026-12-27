@@ -5,13 +5,14 @@ import { UserSelect } from "components/user-select";
 import { useAddProject, useEditProject } from "utils/project";
 import { ErrorBox } from "components/lib";
 import { useForm } from "antd/es/form/Form";
+import { useProjectsQueryKey } from "./utils";
 import styled from "@emotion/styled";
 
 const ProjectModal = memo(() => {
   const { projectModalOpen, close, editingProject, isLoading } =
     useProjectModal();
-  const addMutation = useAddProject();
-  const editMutation = useEditProject();
+  const addMutation = useAddProject(useProjectsQueryKey());
+  const editMutation = useEditProject(useProjectsQueryKey());
 
   const mutation = editingProject ? editMutation : addMutation;
 
