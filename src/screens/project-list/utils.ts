@@ -14,23 +14,30 @@ export const useProjectSearchParams = () => {
 };
 
 export const useProjectModal = () => {
-  const [{ projectCreate }, setProjectCreate] = useUrlQueryParam([
-    "projectCreate",
-  ]);
-  const [{ editingProjectId }, setEditingProjectId] = useUrlQueryParam([
-    "editingProjectId",
-  ]);
+  const [{ projectCreate, editingProjectId }, setProjectModalParams] =
+    useUrlQueryParam(["projectCreate", "editingProjectId"]);
   const { data: editingProject, isLoading } = useProject(
     Number(editingProjectId),
   );
 
-  const open = () => setProjectCreate({ projectCreate: true });
-  const close = () => {
-    setProjectCreate({ projectCreate: undefined });
-    setEditingProjectId({ editingProjectId: undefined });
+  const open = () => {
+    setProjectModalParams({
+      projectCreate: true,
+      editingProjectId: undefined,
+    });
   };
-  const startEdit = (id: number) =>
-    setEditingProjectId({ editingProjectId: id });
+  const close = () => {
+    setProjectModalParams({
+      projectCreate: undefined,
+      editingProjectId: undefined,
+    });
+  };
+  const startEdit = (id: number) => {
+    setProjectModalParams({
+      projectCreate: undefined,
+      editingProjectId: id,
+    });
+  };
 
   return {
     projectModalOpen: projectCreate === "true" || Boolean(editingProject),

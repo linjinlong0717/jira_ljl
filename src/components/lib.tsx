@@ -44,6 +44,7 @@ export const FullPageErrorFallback = ({ error }: { error: Error | null }) => (
 // 类型守卫
 const isError = (value: any): value is Error => value?.message;
 
+// 把 错误提示 封装为一个组件
 export const ErrorBox = ({ error }: { error: unknown }) => {
   if (isError(error)) {
     return <Typography.Text type={"danger"}>{error?.message}</Typography.Text>;
