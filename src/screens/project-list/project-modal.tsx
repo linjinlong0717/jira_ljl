@@ -24,6 +24,10 @@ const ProjectModal = memo(() => {
       close();
     });
   };
+  const closeModal = () => {
+    form.resetFields();
+    close();
+  };
 
   const title = editingProject ? "编辑项目" : "创建项目";
 
@@ -34,7 +38,7 @@ const ProjectModal = memo(() => {
   return (
     <Drawer
       forceRender={true}
-      onClose={close}
+      onClose={closeModal}
       open={projectModalOpen}
       width={"100%"}
     >
