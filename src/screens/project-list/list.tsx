@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { User } from "./search-panel";
+import { User } from "types/user";
 import { Table, TableProps, Dropdown, Modal } from "antd";
 import dayjs from "dayjs";
 // react-router 和 react-router-dom的关系，类似于 react 和 react-dom/react-native/react-vr...
@@ -8,15 +8,7 @@ import Pin from "components/pin";
 import { useEditProject, useDeleteProject } from "utils/project";
 import { ButtonNoPadding } from "components/lib";
 import { useProjectModal, useProjectsQueryKey } from "./utils";
-
-export interface Project {
-  id: number;
-  name: string;
-  personId: number;
-  pin: boolean;
-  organization: string;
-  created: number;
-}
+import { Project } from "types/project";
 
 interface ListProps extends TableProps<Project> {
   users: User[];
