@@ -23,7 +23,14 @@ const KanbanColumn = memo(({ kanban }: { kanban: Kanban }) => {
   return (
     <Container>
       <h3>{kanban.name}</h3>
-      <TasksContainer></TasksContainer>
+      <TasksContainer>
+        {tasks?.map((task) => (
+          <Card style={{ marginBottom: "0.5rem" }} key={task.id}>
+            <div>{task.name}</div>
+            <TaskTypeIcon id={task.typeId} />
+          </Card>
+        ))}
+      </TasksContainer>
     </Container>
   );
 });
@@ -36,9 +43,7 @@ const Container = styled.div`
   background-color: rgb(244, 245, 247);
   display: flex;
   flex-direction: column;
-  padding:
-    0.7rem,
-    0.7rem 1rem;
+  padding: 0.7rem 0.7rem 1rem;
   margin-right: 1.5rem;
 `;
 
