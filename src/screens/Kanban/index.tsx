@@ -13,6 +13,7 @@ import { ScreenContainer } from "components/lib";
 import { useTasks } from "utils/task";
 import { Spin } from "antd";
 import { CreateKanban } from "./create-kanban";
+import TaskModal from "./task-modal";
 
 const KanbanScreen = memo(() => {
   useDocumentTitle("看板列表");
@@ -37,6 +38,7 @@ const KanbanScreen = memo(() => {
           <CreateKanban />
         </ColumnsContainer>
       )}
+      <TaskModal />
     </ScreenContainer>
   );
 });

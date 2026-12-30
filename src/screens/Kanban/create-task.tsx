@@ -1,6 +1,5 @@
 import { memo, useEffect, useState } from "react";
 import { useAddTask } from "utils/task";
-import { useTaskTypes } from "utils/task-type";
 import { useProjectIdInUrl, useTasksQueryKey } from "./utils";
 import { Card, Input } from "antd";
 
