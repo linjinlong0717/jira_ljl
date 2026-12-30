@@ -4,6 +4,7 @@ import { useKanbans } from "utils/kanban";
 import { useKanbanSearchParams, useProjectInUrl } from "./utils";
 import KanbanColumn from "./kanban-column";
 import styled from "@emotion/styled";
+import SearchPanel from "./search-panel";
 
 const KanbanScreen = memo(() => {
   useDocumentTitle("看板列表");
@@ -13,6 +14,7 @@ const KanbanScreen = memo(() => {
   return (
     <div>
       <h1>{currentProject?.name}看板</h1>
+      <SearchPanel />
       <ColumnsContainer>
         {kanbans?.map((kanban) => (
           <KanbanColumn kanban={kanban} key={kanban.id} />
