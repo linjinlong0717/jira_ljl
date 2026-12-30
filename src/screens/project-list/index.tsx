@@ -2,11 +2,10 @@ import { memo } from "react";
 import SearchPanel from "./search-panel";
 import List from "./list";
 import { useDebounce, useDocumentTitle } from "../../utils";
-import styled from "@emotion/styled";
 import { useProjects } from "utils/project";
 import { useUsers } from "utils/user";
 import { useProjectSearchParams, useProjectModal } from "./utils";
-import { ErrorBox, Row } from "components/lib";
+import { ErrorBox, Row, ScreenContainer } from "components/lib";
 import { ButtonNoPadding } from "components/lib";
 
 // 基本类型，可以放到依赖里，组件状态，可以放到依赖里；非组件状态的对象，绝不可以放到依赖里
@@ -24,8 +23,8 @@ const ProjectListScreen = memo(() => {
   const { data: users } = useUsers();
 
   return (
-    <Container>
-      <Row between={true}>
+    <ScreenContainer>
+      <Row marginBottom={2} between={true}>
         <h1>项目列表</h1>
         <ButtonNoPadding onClick={open} type={"link"}>
           创建项目
@@ -34,14 +33,10 @@ const ProjectListScreen = memo(() => {
       <SearchPanel users={users || []} param={param} setParam={setParam} />
       <ErrorBox error={error} />
       <List loading={isLoading} users={users || []} dataSource={list || []} />
-    </Container>
+    </ScreenContainer>
   );
 });
 
 export default ProjectListScreen;
 
 ProjectListScreen.whyDidYouRender = true;
-
-const Container = styled.div`
-  padding: 3.2rem;
-`;
