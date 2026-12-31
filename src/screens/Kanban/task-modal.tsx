@@ -1,8 +1,8 @@
 import { useForm } from "antd/lib/form/Form";
 import { memo, useEffect } from "react";
 import { useTasksModal, useTasksQueryKey } from "./utils";
-import { useEditTask } from "utils/task";
-import { Form, Input, Modal } from "antd";
+import { useDeleteTask, useEditTask } from "utils/task";
+import { Button, Form, Input, Modal } from "antd";
 import { UserSelect } from "components/user-select";
 import { TaskTypeSelect } from "components/task-type-select";
 
@@ -16,6 +16,7 @@ const TaskModal = memo(() => {
   const { editingTaskId, editingTask, close } = useTasksModal();
   const { mutateAsync: editTask, isLoading: editLoading } =
     useEditTask(useTasksQueryKey());
+  const { mutate: deleteTask } = useDeleteTask(useTasksQueryKey());
 
   const onCancel = () => {
     close();
@@ -25,6 +26,18 @@ const TaskModal = memo(() => {
   const onOk = async () => {
     await editTask({ ...editingTask, ...form.getFieldsValue() });
     close();
+  };
+
+  const startDelete = () => {
+    close();
+    Modal.confirm({
+      okText: "确定",
+      cancelText: "取消",
+      title: "确定删除任务吗",
+      onOk() {
+        return deleteTask({ id: Number(editingTaskId) });
+      },
+    });
   };
 
   useEffect(() => {
@@ -57,6 +70,15 @@ const TaskModal = memo(() => {
           <TaskTypeSelect />
         </Form.Item>
       </Form>
+      <div style={{ textAlign: "right" }}>
+        <Button
+          onClick={startDelete}
+          style={{ fontSize: "14px" }}
+          size={"small"}
+        >
+          删除
+        </Button>
+      </div>
     </Modal>
   );
 });

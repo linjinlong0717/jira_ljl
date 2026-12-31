@@ -1,13 +1,21 @@
 import { memo } from "react";
 import { Kanban } from "types/kanban";
 import { useTasks } from "utils/task";
-import { useTasksModal, useTasksSearchParams } from "./utils";
+import {
+  useKanbansQueryKey,
+  useTasksModal,
+  useTasksSearchParams,
+} from "./utils";
 import { useTaskTypes } from "utils/task-type";
 import taskIcon from "assets/task.svg";
 import bugIcon from "assets/bug.svg";
 import styled from "@emotion/styled";
-import { Card } from "antd";
+import { Button, Card, Dropdown, Modal } from "antd";
 import CreateTask from "./create-task";
+import { Task } from "types/task";
+import Mark from "components/mark";
+import { Row } from "components/lib";
+import { useDeleteKanban } from "utils/kanban";
 
 const TaskTypeIcon = ({ id }: { id: number }) => {
   const { data: taskTypes } = useTaskTypes();
@@ -18,23 +26,35 @@ const TaskTypeIcon = ({ id }: { id: number }) => {
   return <img alt={"task-icon"} src={name === "task" ? taskIcon : bugIcon} />;
 };
 
+const TaskCard = ({ task }: { task: Task }) => {
+  const { startEdit } = useTasksModal();
+  const { name: keyword } = useTasksSearchParams();
+  return (
+    <Card
+      onClick={() => startEdit(task.id)}
+      style={{ marginBottom: "0.5rem", cursor: "pointer" }}
+      key={task.id}
+    >
+      <p>
+        <Mark keyword={keyword} name={task.name} />
+      </p>
+      <TaskTypeIcon id={task.typeId} />
+    </Card>
+  );
+};
+
 const KanbanColumn = memo(({ kanban }: { kanban: Kanban }) => {
   const { data: allTasks } = useTasks(useTasksSearchParams());
   const tasks = allTasks?.filter((task) => task.kanbanId === kanban.id);
-  const { startEdit } = useTasksModal();
   return (
     <Container>
-      <h3>{kanban.name}</h3>
+      <Row between={true}>
+        <h3>{kanban.name}</h3>
+        <More kanban={kanban} />
+      </Row>
       <TasksContainer>
         {tasks?.map((task) => (
-          <Card
-            onClick={() => startEdit(task.id)}
-            style={{ marginBottom: "0.5rem", cursor: "pointer" }}
-            key={task.id}
-          >
-            <div>{task.name}</div>
-            <TaskTypeIcon id={task.typeId} />
-          </Card>
+          <TaskCard task={task} />
         ))}
         <CreateTask kanbanId={kanban.id} />
       </TasksContainer>
@@ -43,6 +63,36 @@ const KanbanColumn = memo(({ kanban }: { kanban: Kanban }) => {
 });
 
 export default KanbanColumn;
+
+const More = ({ kanban }: { kanban: Kanban }) => {
+  const { mutateAsync } = useDeleteKanban(useKanbansQueryKey());
+  const startEdit = () => {
+    Modal.confirm({
+      okText: "确定",
+      cancelText: "取消",
+      title: "确定删除看板吗",
+      onOk() {
+        return mutateAsync({ id: kanban.id });
+      },
+    });
+  };
+
+  const menu = {
+    items: [
+      {
+        key: "delete",
+        label: "删除",
+      },
+    ],
+    onClick: startEdit,
+  };
+
+  return (
+    <Dropdown menu={menu}>
+      <Button type={"link"}>...</Button>
+    </Dropdown>
+  );
+};
 
 export const Container = styled.div`
   min-width: 27rem;
