@@ -7,7 +7,7 @@ import { useProjectModal } from "screens/project-list/utils";
 
 const ProjectPopover = memo(() => {
   const { open } = useProjectModal();
-  const { data: projects, isLoading } = useProjects();
+  const { data: projects, refetch } = useProjects();
   const pinnedProjects = projects?.filter((project) => project.pin);
 
   const content = (
@@ -27,7 +27,11 @@ const ProjectPopover = memo(() => {
     </ContentContainer>
   );
   return (
-    <Popover placement={"bottom"} content={content}>
+    <Popover
+      onOpenChange={() => refetch()}
+      placement={"bottom"}
+      content={content}
+    >
       <span>项目</span>
     </Popover>
   );
