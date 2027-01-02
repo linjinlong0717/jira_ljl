@@ -1,12 +1,12 @@
 {
   "files": {
     "main.css": "/static/css/main.1c7db561.css",
-    "main.js": "/static/js/main.c0a865b0.js",
-    "static/js/195.43bf83c1.chunk.js": "/static/js/195.43bf83c1.chunk.js",
-    "static/js/865.f6d21402.chunk.js": "/static/js/865.f6d21402.chunk.js",
+    "main.js": "/static/js/main.a6fc0bea.js",
+    "static/js/195.37dcabaf.chunk.js": "/static/js/195.37dcabaf.chunk.js",
+    "static/js/865.bc42d51f.chunk.js": "/static/js/865.bc42d51f.chunk.js",
     "static/js/453.434dbe89.chunk.js": "/static/js/453.434dbe89.chunk.js",
     "static/js/971.779b7b7c.chunk.js": "/static/js/971.779b7b7c.chunk.js",
-    "static/js/594.7d1a9400.chunk.js": "/static/js/594.7d1a9400.chunk.js",
+    "static/js/568.53a59bc6.chunk.js": "/static/js/568.53a59bc6.chunk.js",
     "static/media/left.svg": "/static/media/left.e74de3ec0611913bda20171ee936a782.svg",
     "static/media/right.svg": "/static/media/right.b423a6cf7075ce3f4b85d573f75a00c3.svg",
     "static/media/software-logo.svg": "/static/media/software-logo.ec20429850ea9088299d73d53647f340.svg",
@@ -15,15 +15,15 @@
     "static/media/task.svg": "/static/media/task.a20d722242c5357c7b743d2059663170.svg",
     "static/media/bug.svg": "/static/media/bug.d27f9916486b8760577a6e0b3bd27af8.svg",
     "main.1c7db561.css.map": "/static/css/main.1c7db561.css.map",
-    "main.c0a865b0.js.map": "/static/js/main.c0a865b0.js.map",
-    "195.43bf83c1.chunk.js.map": "/static/js/195.43bf83c1.chunk.js.map",
-    "865.f6d21402.chunk.js.map": "/static/js/865.f6d21402.chunk.js.map",
+    "main.a6fc0bea.js.map": "/static/js/main.a6fc0bea.js.map",
+    "195.37dcabaf.chunk.js.map": "/static/js/195.37dcabaf.chunk.js.map",
+    "865.bc42d51f.chunk.js.map": "/static/js/865.bc42d51f.chunk.js.map",
     "453.434dbe89.chunk.js.map": "/static/js/453.434dbe89.chunk.js.map",
     "971.779b7b7c.chunk.js.map": "/static/js/971.779b7b7c.chunk.js.map",
-    "594.7d1a9400.chunk.js.map": "/static/js/594.7d1a9400.chunk.js.map"
+    "568.53a59bc6.chunk.js.map": "/static/js/568.53a59bc6.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.1c7db561.css",
-    "static/js/main.c0a865b0.js"
+    "static/js/main.a6fc0bea.js"
   ]
 }
